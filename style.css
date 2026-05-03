@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap");
+
 *,
 *::after,
 *::before {
@@ -8,6 +10,10 @@
 
 :root {
   --dark-color: #010113;
+  --rose-dark: #6b0f1a;
+  --rose-mid: #b11238;
+  --rose-light: #f06a8a;
+  --rose-glow: rgba(240, 106, 138, 0.6);
 }
 
 body {
@@ -18,6 +24,26 @@ body {
   background-color: var(--dark-color);
   overflow: hidden;
   perspective: 1000px;
+}
+.love-message {
+  position: absolute;
+  top: 6vmin;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(80vw, 70ch);
+  padding: 1.2vmin 3.2vmin;
+  text-align: center;
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  font-size: clamp(1.2rem, 2.2vmin + 0.6rem, 2.2rem);
+  letter-spacing: 0.04em;
+  color: #f7d7df;
+  text-shadow: 0 0.4vmin 1.2vmin rgba(0, 0, 0, 0.5);
+  background: linear-gradient(135deg, rgba(107, 15, 26, 0.35), rgba(240, 106, 138, 0.12));
+  border: 1px solid rgba(240, 106, 138, 0.35);
+  border-radius: 999px;
+  box-shadow: 0 1vmin 3vmin rgba(0, 0, 0, 0.35);
+  z-index: 50;
+  animation: message-fade-in 2.2s ease-out 0.6s both;
 }
 .night {
   position: fixed;
@@ -184,7 +210,7 @@ body {
   transform: translate(-50%, -100%);
   width: 8vmin;
   height: 8vmin;
-  background-color: #e7b201;
+  background-color: var(--rose-glow);
   filter: blur(10vmin);
 }
 .flower__leaf {
@@ -194,8 +220,8 @@ body {
   width: 8vmin;
   height: 11vmin;
   border-radius: 51% 49% 47% 53%/44% 45% 55% 69%;
-  background-color: #e6f331;
-  background-image: linear-gradient(to top, #e6f331, #e6f331);
+  background-color: var(--rose-mid);
+  background-image: linear-gradient(to top, var(--rose-dark), var(--rose-light));
   transform-origin: bottom center;
   opacity: 0.9;
   box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.5);
@@ -215,7 +241,7 @@ body {
   transform-origin: bottom left;
   border-radius: 4vmin 10vmin 4vmin 4vmin;
   transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
-  background-image: linear-gradient(to top, #e6f331, #e6f331);
+  background-image: linear-gradient(to top, var(--rose-dark), var(--rose-light));
   z-index: 1;
   opacity: 0.8;
 }
@@ -226,7 +252,7 @@ body {
   width: 9vmin;
   height: 4vmin;
   border-radius: 50%;
-  background-color: #fff;
+  background-color: #2c0712;
 }
 .flower__white-circle::after {
   content: "";
@@ -342,7 +368,7 @@ body {
       transparent 1px,
       transparent 12px
     ),
-    linear-gradient(90deg, rgb(255, 235, 18), rgb(255, 206, 0));
+    linear-gradient(90deg, var(--rose-dark), var(--rose-light));
 }
 .flower__line {
   height: 55vmin;
@@ -407,7 +433,7 @@ body {
   bottom: 0vmin;
   width: 1vmin;
   height: 1vmin;
-  background-color: rgb(255, 251, 0);
+  background-color: var(--rose-light);
   border-radius: 50%;
   filter: blur(0.2vmin);
   -webkit-animation: light-ans 4s linear infinite backwards;
@@ -1174,7 +1200,7 @@ body {
   -webkit-mask-image: linear-gradient(
     to top,
     transparent 50%,
-    #e6f331 80%
+    #028137 80%
   ) !important;
 }
 .long-g--2 .leaf--1,
@@ -1546,6 +1572,26 @@ body {
 @keyframes growing-grass-ans {
   0% {
     transform: scale(0);
+  }
+}
+@-webkit-keyframes message-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-1vmin);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+@keyframes message-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-1vmin);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
   }
 }
 .container * {
